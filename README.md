@@ -1,7 +1,7 @@
 # Type-safe PHP collections based on [Laravel Collections] 
 
-[![Latest Stable Version](https://poser.pugx.org/gamez/typed-collection/v/stable)](https://packagist.org/packages/gamez/typed-collection)
-[![Total Downloads](https://poser.pugx.org/gamez/typed-collection/downloads)](https://packagist.org/packages/gamez/typed-collection)
+[![Current version](https://img.shields.io/packagist/v/gamez/typed-collection.svg?logo=composer)](https://packagist.org/packages/gamez/typed-collection)
+[![Total Downloads](https://img.shields.io/packagist/dt/gamez/typed-collection.svg)](https://packagist.org/packages/gamez/typed-collection/stats)
 [![Tests](https://github.com/jeromegamez/typed-collection/actions/workflows/tests.yml/badge.svg)](https://github.com/jeromegamez/typed-collection/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/static/v1?logo=GitHub&label=Sponsor&message=%E2%9D%A4&color=ff69b4)](https://github.com/sponsors/jeromegamez)
 
@@ -67,7 +67,7 @@ try {
     echo $e->getMessage().PHP_EOL;
 }
 /* Output:
-Output: A People collection only accepts items of the following type(s): Person.
+A People collection only accepts items of the following type(s): Person.
 */
 ```
 
@@ -89,8 +89,8 @@ $lazyPeople = LazyPeople::make([$taylor, $jeffrey])
         printf("This is %s.\n", $person->name);
     });
 /* Output:
-This is Lazy Taylor.
-This is Lazy Jeffrey.
+This is Taylor.
+This is Jeffrey.
 */
 
 try {
@@ -99,7 +99,7 @@ try {
     echo $e->getMessage().PHP_EOL;
 }
 /* Output:
-Output: A People collection only accepts objects of the following type(s): Person.
+A LazyPeople collection only accepts items of the following type(s): Person.
 */
 ```
 
@@ -107,7 +107,7 @@ Output: A People collection only accepts objects of the following type(s): Perso
 
 ```php
 /**
- * @extends LazyTypedCollection<array-key, int|string|Person> 
+ * @extends TypedCollection<array-key, int|string|Person>
  */
 class MixedTypeCollection extends TypedCollection
 {
